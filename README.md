@@ -1,10 +1,10 @@
-# Simulador de Sistema de Arquivos e Gerenciamento de Memória (SO)
+# Simulador de Sistema de Arquivos, Memória e Processos (SO)
 
 **Autor:** Aldo Ferreira  
 **Instituição:** Universidade Federal Rural de Pernambuco (UFRPE)  
 **Disciplina:** Sistemas Operacionais  
 
-Este projeto implementa um Simulador de Sistema de Arquivos e Memória Híbrida em Python (`main.py`), integrando alocação física em blocos, escalonamento de disco, tolerância a falhas RAID 5, segurança/ACL e gerenciamento de memória física e virtual.
+Este projeto implementa um Simulador completo de Sistema Operacional em Python (`main.py`), integrando sistema de arquivos, escalonamento de disco, redundância RAID 5, segurança/ACL, gerenciamento de memória híbrida e escalonamento combinado de processos e threads.
 
 ---
 
@@ -26,7 +26,12 @@ Este projeto implementa um Simulador de Sistema de Arquivos e Memória Híbrida 
 
 ### Etapa 4: Gerenciamento de Memória Híbrida (Contígua + Paginada)
 * **Região Estática/Reservada (`ReservedMemory`):** Alocação contígua (*First-Fit*) de 4 MB exclusiva para o Kernel e drivers críticos, com diagnóstico de fragmentação externa e rotina real de **compactação** de endereços base.
-* **Região Dinâmica Virtual (`VirtualMemoryManager`):** Gerenciamento por paginação (páginas de 4 KB) para processos comuns, cálculo de fragmentação interna, tradução de endereço lógico para moldura física e tratamento de **Page Fault** com swapping real para disco usando o algoritmo **LRU (*Least Recently Used*)**.
+* **Região Dinâmica Virtual (`VirtualMemoryManager`):** Gerenciamento por paginação (páginas de 4 KB) para processos comuns, tradução de endereço lógico para moldura física e tratamento de **Page Fault** com swapping real para disco usando **LRU**.
+
+### Etapa 5: Gerenciamento de Processos, Threads/Mutex e Escalonamento Priority + RR
+* **Ciclo de Vida e Perfil de I/O (`ProcessControlBlock`):** Gestão explícita de estados (`NOVO -> PRONTO -> EXECUTANDO -> BLOQUEADO -> CONCLUÍDO`) com disparo automático de Syscalls agendadas.
+* **Referências à RAM e Concorrência:** Execução ciclo a ciclo atualizando molduras físicas e timestamps LRU, além de controle de exclusão mútua real via `Mutex` entre threads (`T1` e `T2`).
+* **Escalonamento Combinado (`CPUScheduler`):** Filas de prioridade com preempção por quantum (*Round-Robin*) no mesmo nível e cálculo automático de **Tempo de Espera (WT)**, **Turnaround Time (TAT)**, **Trocas de Contexto** e **Utilização da CPU**.
 
 ---
 
