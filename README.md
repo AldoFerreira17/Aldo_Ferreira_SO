@@ -38,6 +38,24 @@ Este projeto implementa um Simulador completo de Sistema Operacional em Python (
 ## Como Executar
 
 ```bash
-git clone [https://github.com/AldoFerreira17/Aldo_Ferreira_SO.git](https://github.com/AldoFerreira17/Aldo_Ferreira_SO.git)
+git clone https://github.com/AldoFerreira17/Aldo_Ferreira_SO.git
 cd Aldo_Ferreira_SO
-python main.py
+python main.py          # demonstração automática das 5 etapas
+python shell.py         # terminal interativo (digite 'help')
+```
+
+---
+
+## Estrutura do Projeto
+
+| Arquivo | Conteúdo |
+|---|---|
+| `shell.py` | Terminal interativo: digite comandos (`mkdir`, `login`, `chmod`, `access`, `sched`...) |
+| `main.py` | Ponto de entrada: apenas instancia o sistema e executa a demonstração das 5 etapas |
+| `filesystem.py` | `FileSystem` (i-node, SSTF, RAID 5, ACL, criptografia, antivírus) |
+| `disk_block.py` | `DiskBlock` (bloco físico de 4 KB com hash) |
+| `file_node.py` | `FileNode` (nó da árvore de diretórios/arquivos) |
+| `reserved_memory.py` | `ReservedMemory` (área contígua First-Fit + compactação) |
+| `virtual_memory.py` | `VirtualMemoryManager` (paginação, Page Fault, LRU) |
+| `process.py` | `Mutex` e `ProcessControlBlock` |
+| `scheduler.py` | `CPUScheduler` (Priority + Round-Robin) |
